@@ -2,7 +2,9 @@
 
 ## Original statement
 
-Do the quadratic integrals of the geodesic system in Proposition 3.1 have any compact fibers? Prove that for every integer $N\ge 1$ and every $a\in\mathbb R^N$, every connected component of the joint level $\Phi^{-1}(a)$ is noncompact. In particular, the system has no compact regular Liouville tori.
+Section 3, Problem 1 asks about the geodesic system of Proposition 3.1. “Are there any compact fibers (Liouville tori) here?”
+
+Prove the following proposed negative answer. For every integer $N\ge 1$ and every $a\in\mathbb R^N$, every connected component of the joint level $\Phi^{-1}(a)$ is noncompact. In particular, this excludes compact regular Liouville tori.
 
 ## Source or original work
 
@@ -42,6 +44,32 @@ I_k(w,p)=\frac12\bigl(A_k(w)^{\mathsf T}p\bigr)^{\mathsf T}G(w)p
 $$
 
 Use the topology of the full real phase space on each level. The Hamiltonian is $I_0$, and the system has zero potential. The base coordinates range over all of $\mathbb R^N$, including points where $M$ has repeated or nonreal eigenvalues.
+
+## Source attribution
+
+Authors: Alexey V. Bolsinov, Andrey Yu. Konyaev, Vladimir S. Matveev
+
+Location: Section 3, Problem 1, compact-fiber question, page 19. Construction on page 18 and Proposition 3.1 on page 19.
+
+Registration kind: `open-question`
+
+Alexey V. Bolsinov, Andrey Yu. Konyaev and Vladimir S. Matveev asked the compact-fiber question in Section 3, Problem 1 and established the commuting quadratic integrals in Proposition 3.1.
+
+Previous manuscript commit: `8cbc3bc4380107c6aa1438a631d1a9a92195fb1e`
+
+## 中文题面
+
+第 3 节第 1 题针对命题 3.1 的测地系统提问：“这里是否存在紧纤维（Liouville 环面）？”
+
+请证明下述拟议的否定答案。对每个整数 $N\ge 1$ 以及每个 $a\in\mathbb R^N$，共同水平集 $\Phi^{-1}(a)$ 的每个连通分支都非紧。特别地，这排除了紧的正则 Liouville 环面。
+
+## Mathematical value
+
+Determining whether joint levels have compact connected components constrains the global topology of the Liouville foliation. This question concerns regular and singular components of the full real geodesic system in every positive dimension.
+
+## 中文价值说明
+
+判定共同水平集是否存在紧连通分支，有助于约束 Liouville 叶状分解的整体拓扑。此问题涵盖任意正维的全实测地系统中的正则与奇异连通分支。
 
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
