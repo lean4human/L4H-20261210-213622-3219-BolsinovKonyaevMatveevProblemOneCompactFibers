@@ -24,6 +24,30 @@
           "value": "判定共同水平集是否存在紧连通分支，有助于约束 Liouville 叶状分解的整体拓扑。此问题涵盖任意正维的全实测地系统中的正则与奇异连通分支。"
         }
       },
+      "review": {
+        "boundary_cases": "In dimension one the cometric is the unit scalar. Zero covectors are in the zero joint level, and repeated or nonreal eigenvalues leave the base in the domain. Each unattained value has an empty level and yields no component.",
+        "correspondence": {
+          "conclusion": "In every positive dimension, each point of an attained joint level lies in a noncompact connected component of that level. The proposed answer covers regular and singular components and excludes compact regular Liouville tori.",
+          "correspondence": "Lean represents positions and cotangent momenta as real functions on a finite index set, evaluates the adjugate coefficients by recurrence, and tests compactness of the component within the preimage of the full integral value vector.",
+          "definitions": "Equations (18) and (19) define the companion matrix and contravariant metric on real companion coordinates. Equation (20) pairs the adjugate coefficient acting dually on a covector with that covector to give each integral.",
+          "hypotheses": "Work in positive dimension on the entire real cotangent bundle with the companion matrix and cometric of the construction. The problem uses the geodesic kinetic Hamiltonian with zero potential and all values attained by the integrals.",
+          "reviewer": "site-review-fwA_RiTgqz_kkRZIbM3JR5oJwpTbxwoT3LJoH1zG_eY",
+          "scope": "This audit covers the independently asked compact-fiber question on page 19. The source separately asks for a description of singular fibers, an Eliasson nondegeneracy determination, and bifurcation diagrams in dimensions two and three.",
+          "source_statement": "Section 3, Problem 1 asks whether the geodesic system of Proposition 3.1 has any compact fibers. The manuscript records that question and specifies the proposed negative answer as the proposition to prove."
+        },
+        "dependencies": "Mathlib supplies real scalars, finite products and sums, and the definitions of connected components and compactness. Proposition 3.1 identifies the integrable system and the Poisson commuting family used in the manuscript.",
+        "domains": "The dimension is any positive natural number. Positions, momenta and the joint value are real vectors of that dimension. The spectral parameter is real in the manuscript and is represented through its polynomial coefficients in Lean.",
+        "evidence": {
+          "audit_sha256": "ee83929e42f312e85a5ae4576c416f2c2fa85e53a09d2698b6a1cc156e3c31cf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7d8240ef941f4e1e13d1c7e41ca0ee6bebe8d4d28669b1783ffd40fa6c7ae33f"
+        },
+        "nonvacuity": "Every positive dimension has points in the zero level from the entire zero section. The last implication also applies at every point of any other attained level, including singular points.",
+        "preparer": "site-publication-0951bbdb290dd29cfee4de27b98d6622dd7868ca",
+        "reviewer": "site-review-fwA_RiTgqz_kkRZIbM3JR5oJwpTbxwoT3LJoH1zG_eY",
+        "source_sha256": "05e07381ab4a6d5251f2875c2acb74242d94f5f7c686423dd967e15542eb85b5",
+        "target_digest": "56283640f2a94f9ce20bdf415ec6be0529eec83aeee66ed5714e7405a7c90607"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "0951bbdb290dd29cfee4de27b98d6622dd7868ca",
         "sha256": "05e07381ab4a6d5251f2875c2acb74242d94f5f7c686423dd967e15542eb85b5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "56283640f2a94f9ce20bdf415ec6be0529eec83aeee66ed5714e7405a7c90607"
     }
   }
