@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work on the entire real cotangent bundle $T^*\\mathbb R^N=\\mathbb R^N_w\\times\\mathbb R^N_p$ with its canonical symplectic form. Let $M(w)$ be the companion matrix and $G(w)$ the contravariant metric, with $1\\le i,j\\le N$.",
+      "id": "positive-dimension-and-real-phase",
+      "lean_fragment": "  ∀ (n : ℕ), 0 < n →\n    let Phase := (Fin n → ℝ) × (Fin n → ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nM_{ij}(w)=\\begin{cases}\n-w_i & j=1,\\\\\n1 & j=i+1,\\\\\n0 & \\text{otherwise},\n\\end{cases}\n\\qquad\nG_{ij}(w)=\\begin{cases}\n0 & i+j\\le N,\\\\\n1 & i+j=N+1,\\\\\nw_{i+j-N-1} & i+j>N+1.\n\\end{cases}\n$$",
+      "id": "companion-and-cometric",
+      "lean_fragment": "      let w : ℕ → ℝ := fun j => if h : j < n then z.1 ⟨j, h⟩ else 0\n      let companion : Fin n → Fin n → ℝ := fun i j =>\n        if j.val = 0 then -z.1 i\n        else if j.val = i.val + 1 then 1 else 0\n      let cometric : Fin n → Fin n → ℝ := fun i j =>\n        let s := i.val + j.val + 1\n        if s < n then 0 else if s = n then 1 else w (s - n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the real parameter $\\lambda$, define the matrices $A_k(w)$ by the coefficients of the classical adjugate polynomial.\n\n$$\n\\operatorname{adj}\\!\\bigl(\\lambda\\operatorname{Id}-M(w)\\bigr)\n=\\sum_{k=0}^{N-1}\\lambda^{N-1-k}A_k(w).\n$$",
+      "id": "adjugate-coefficients",
+      "lean_fragment": "      let adjugateCoeff : ℕ → Fin n → Fin n → ℝ := fun r =>\n        Nat.rec (motive := fun _ => Fin n → Fin n → ℝ)\n          (fun i j : Fin n => if i = j then (1 : ℝ) else 0)\n          (fun s prev i j =>\n            (Finset.sum Finset.univ (fun l : Fin n => companion i l * prev l j)) +\n              (if i = j then w s else 0))\n          r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $p$ written as a column covector, take the quadratic integrals and their momentum map to be\n\n$$\nI_k(w,p)=\\frac12\\bigl(A_k(w)^{\\mathsf T}p\\bigr)^{\\mathsf T}G(w)p\n\\quad(0\\le k<N),\\qquad\n\\Phi=(I_0,\\ldots,I_{N-1}).\n$$\n\nUse the topology of the full real phase space on each level. The Hamiltonian is $I_0$, and the system has zero potential. The base coordinates range over all of $\\mathbb R^N$, including points where $M$ has repeated or nonreal eigenvalues.",
+      "id": "quadratic-integrals-and-momentum-map",
+      "lean_fragment": "    let momentumMap : Phase → (Fin n → ℝ) := fun z k =>\n      -- Zero-based indices for the companion coordinates.\n      let w : ℕ → ℝ := fun j => if h : j < n then z.1 ⟨j, h⟩ else 0\n      let companion : Fin n → Fin n → ℝ := fun i j =>\n        if j.val = 0 then -z.1 i\n        else if j.val = i.val + 1 then 1 else 0\n      let cometric : Fin n → Fin n → ℝ := fun i j =>\n        let s := i.val + j.val + 1\n        if s < n then 0 else if s = n then 1 else w (s - n - 1)\n      -- A₀ = Id and Aₖ₊₁ = M Aₖ + wₖ₊₁ Id in the paper's indexing.\n      let adjugateCoeff : ℕ → Fin n → Fin n → ℝ := fun r =>\n        Nat.rec (motive := fun _ => Fin n → Fin n → ℝ)\n          (fun i j : Fin n => if i = j then (1 : ℝ) else 0)\n          (fun s prev i j =>\n            (Finset.sum Finset.univ (fun l : Fin n => companion i l * prev l j)) +\n              (if i = j then w s else 0))\n          r\n      let dualApplied : Fin n → ℝ := fun i =>\n        Finset.sum Finset.univ (fun j : Fin n => adjugateCoeff k.val j i * z.2 j)\n      (1 / 2 : ℝ) *\n        Finset.sum Finset.univ (fun i : Fin n =>\n          Finset.sum Finset.univ (fun j : Fin n =>\n            cometric i j * dualApplied i * z.2 j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Section 3, Problem 1 asks about the geodesic system of Proposition 3.1. “Are there any compact fibers (Liouville tori) here?”\n\nProve the following proposed negative answer. For every integer $N\\ge 1$ and every $a\\in\\mathbb R^N$, every connected component of the joint level $\\Phi^{-1}(a)$ is noncompact. In particular, this excludes compact regular Liouville tori.",
+      "id": "noncompact-components",
+      "lean_fragment": "    ∀ (a : Fin n → ℝ) (x : Phase),\n      momentumMap x = a →\n        ¬ IsCompact (connectedComponentIn {y : Phase | momentumMap y = a} x)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0951bbdb290dd29cfee4de27b98d6622dd7868ca",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a proof that every connected component of every attained joint level in the entire real cotangent phase space is noncompact in each positive dimension. This would exclude compact regular Liouville tori.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev and Vladimir S. Matveev posed the compact-fiber question in Section 3, Problem 1 and established the commuting quadratic integrals in Proposition 3.1.",
+      "motivation": "Deciding whether the joint levels have compact connected components helps constrain the global topology of the Liouville foliation of this geodesic system, including its singular levels.",
+      "statement": "Section 3, Problem 1 asks about the geodesic system of Proposition 3.1. “Are there any compact fibers (Liouville tori) here?”\n\nProve the following proposed negative answer. For every integer $N\\ge 1$ and every $a\\in\\mathbb R^N$, every connected component of the joint level $\\Phi^{-1}(a)$ is noncompact. In particular, this excludes compact regular Liouville tori.",
+      "title": "Compact fibers of the companion-matrix geodesic system"
+    },
+    "zh": {
+      "contribution": "冻结目标要求证明，在每个正维数的整个实余切相空间里，任一非空共同水平集的每个连通分支都非紧。由此可排除紧的正则 Liouville 环面。",
+      "credit": "Alexey V. Bolsinov、Andrey Yu. Konyaev 和 Vladimir S. Matveev 在第 3 节第 1 题提出紧纤维子问，并在命题 3.1 建立了泊松对易的二次积分。",
+      "motivation": "判定共同水平集是否存在紧连通分支，有助于研究这一测地系统的 Liouville 叶状分解的整体拓扑，其中也包括奇异水平集。",
+      "statement": "第 3 节第 1 题针对命题 3.1 的测地系统提问：“这里是否存在紧纤维（Liouville 环面）？”\n\n请证明下述拟议的否定答案。对每个整数 $N\\ge 1$ 以及每个 $a\\in\\mathbb R^N$，共同水平集 $\\Phi^{-1}(a)$ 的每个连通分支都非紧。特别地，这排除了紧的正则 Liouville 环面。",
+      "title": "伴随矩阵测地系统的紧纤维"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-213622-3219-BolsinovKonyaevMatveevProblemOneCompactFibers",
+  "review_scope": {
+    "boundary_cases": "In dimension one the cometric is the unit scalar. Zero covectors are in the zero joint level, and repeated or nonreal eigenvalues leave the base in the domain. Each unattained value has an empty level and yields no component.",
+    "correspondence": {
+      "conclusion": "In every positive dimension, each point of an attained joint level lies in a noncompact connected component of that level. The proposed answer covers regular and singular components and excludes compact regular Liouville tori.",
+      "correspondence": "Lean represents positions and cotangent momenta as real functions on a finite index set, evaluates the adjugate coefficients by recurrence, and tests compactness of the component within the preimage of the full integral value vector.",
+      "definitions": "Equations (18) and (19) define the companion matrix and contravariant metric on real companion coordinates. Equation (20) pairs the adjugate coefficient acting dually on a covector with that covector to give each integral.",
+      "hypotheses": "Work in positive dimension on the entire real cotangent bundle with the companion matrix and cometric of the construction. The problem uses the geodesic kinetic Hamiltonian with zero potential and all values attained by the integrals.",
+      "reviewer": "site-review-fwA_RiTgqz_kkRZIbM3JR5oJwpTbxwoT3LJoH1zG_eY",
+      "scope": "This audit covers the independently asked compact-fiber question on page 19. The source separately asks for a description of singular fibers, an Eliasson nondegeneracy determination, and bifurcation diagrams in dimensions two and three.",
+      "source_statement": "Section 3, Problem 1 asks whether the geodesic system of Proposition 3.1 has any compact fibers. The manuscript records that question and specifies the proposed negative answer as the proposition to prove."
+    },
+    "dependencies": "Mathlib supplies real scalars, finite products and sums, and the definitions of connected components and compactness. Proposition 3.1 identifies the integrable system and the Poisson commuting family used in the manuscript.",
+    "domains": "The dimension is any positive natural number. Positions, momenta and the joint value are real vectors of that dimension. The spectral parameter is real in the manuscript and is represented through its polynomial coefficients in Lean.",
+    "nonvacuity": "Every positive dimension has points in the zero level from the entire zero section. The last implication also applies at every point of any other attained level, including singular points.",
+    "preparer": "site-publication-0951bbdb290dd29cfee4de27b98d6622dd7868ca",
+    "reviewer": "site-review-fwA_RiTgqz_kkRZIbM3JR5oJwpTbxwoT3LJoH1zG_eY",
+    "source_sha256": "05e07381ab4a6d5251f2875c2acb74242d94f5f7c686423dd967e15542eb85b5",
+    "target_digest": "56283640f2a94f9ce20bdf415ec6be0529eec83aeee66ed5714e7405a7c90607"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "Section 3, Problem 1, compact-fiber question, page 19. Construction on page 18 and Proposition 3.1 on page 19.",
+    "path": "README.md",
+    "prior_credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev and Vladimir S. Matveev asked the compact-fiber question in Section 3, Problem 1 and established the commuting quadratic integrals in Proposition 3.1.",
+    "revision": "0951bbdb290dd29cfee4de27b98d6622dd7868ca",
+    "sha256": "05e07381ab4a6d5251f2875c2acb74242d94f5f7c686423dd967e15542eb85b5"
+  },
+  "source_digest": "05e07381ab4a6d5251f2875c2acb74242d94f5f7c686423dd967e15542eb85b5",
+  "sources": {
+    "README.md": {
+      "sha256": "05e07381ab4a6d5251f2875c2acb74242d94f5f7c686423dd967e15542eb85b5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n  ∀ (n : ℕ), 0 < n →\n    let Phase := (Fin n → ℝ) × (Fin n → ℝ)\n    let momentumMap : Phase → (Fin n → ℝ) := fun z k =>\n      -- Zero-based indices for the companion coordinates.\n      let w : ℕ → ℝ := fun j => if h : j < n then z.1 ⟨j, h⟩ else 0\n      let companion : Fin n → Fin n → ℝ := fun i j =>\n        if j.val = 0 then -z.1 i\n        else if j.val = i.val + 1 then 1 else 0\n      let cometric : Fin n → Fin n → ℝ := fun i j =>\n        let s := i.val + j.val + 1\n        if s < n then 0 else if s = n then 1 else w (s - n - 1)\n      -- A₀ = Id and Aₖ₊₁ = M Aₖ + wₖ₊₁ Id in the paper's indexing.\n      let adjugateCoeff : ℕ → Fin n → Fin n → ℝ := fun r =>\n        Nat.rec (motive := fun _ => Fin n → Fin n → ℝ)\n          (fun i j : Fin n => if i = j then (1 : ℝ) else 0)\n          (fun s prev i j =>\n            (Finset.sum Finset.univ (fun l : Fin n => companion i l * prev l j)) +\n              (if i = j then w s else 0))\n          r\n      let dualApplied : Fin n → ℝ := fun i =>\n        Finset.sum Finset.univ (fun j : Fin n => adjugateCoeff k.val j i * z.2 j)\n      (1 / 2 : ℝ) *\n        Finset.sum Finset.univ (fun i : Fin n =>\n          Finset.sum Finset.univ (fun j : Fin n =>\n            cometric i j * dualApplied i * z.2 j))\n    ∀ (a : Fin n → ℝ) (x : Phase),\n      momentumMap x = a →\n        ¬ IsCompact (connectedComponentIn {y : Phase | momentumMap y = a} x)\n)\n",
+    "state": "preparing",
+    "target_digest": "56283640f2a94f9ce20bdf415ec6be0529eec83aeee66ed5714e7405a7c90607"
+  },
+  "target_id": "proposition"
+}
