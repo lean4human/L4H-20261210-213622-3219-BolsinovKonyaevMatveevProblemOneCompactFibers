@@ -11,17 +11,17 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "written-result",
+      "kind": "open-question",
       "reading": {
         "en": {
-          "statement": "Do the quadratic integrals of the geodesic system in Proposition 3.1 have any compact fibers? Prove that for every integer $N\\ge 1$ and every $a\\in\\mathbb R^N$, every connected component of the joint level $\\Phi^{-1}(a)$ is noncompact. In particular, the system has no compact regular Liouville tori.",
+          "statement": "Section 3, Problem 1 asks about the geodesic system of Proposition 3.1. “Are there any compact fibers (Liouville tori) here?”\n\nProve the following proposed negative answer. For every integer $N\\ge 1$ and every $a\\in\\mathbb R^N$, every connected component of the joint level $\\Phi^{-1}(a)$ is noncompact. In particular, this excludes compact regular Liouville tori.",
           "title": "Compact fibers of the companion-matrix geodesic system",
-          "value": "Ruling out compact components at every joint level gives a global constraint on the topology of this Liouville foliation. At nonzero momentum the geodesic flow makes a base coordinate range over the whole real line. The zero section accounts for the remaining points."
+          "value": "Determining whether joint levels have compact connected components constrains the global topology of the Liouville foliation. This question concerns regular and singular components of the full real geodesic system in every positive dimension."
         },
         "zh": {
-          "statement": "命题 3.1 的测地系统的二次积分是否有紧纤维？证明对每个整数 $N\\ge 1$ 以及每个 $a\\in\\mathbb R^N$，共同水平集 $\\Phi^{-1}(a)$ 的每个连通分支都非紧。特别地，该系统没有紧的正则 Liouville 环面。",
+          "statement": "第 3 节第 1 题针对命题 3.1 的测地系统提问：“这里是否存在紧纤维（Liouville 环面）？”\n\n请证明下述拟议的否定答案。对每个整数 $N\\ge 1$ 以及每个 $a\\in\\mathbb R^N$，共同水平集 $\\Phi^{-1}(a)$ 的每个连通分支都非紧。特别地，这排除了紧的正则 Liouville 环面。",
           "title": "伴随矩阵测地系统的紧纤维",
-          "value": "排除各共同水平集的紧连通分支，为刻画这个 Liouville 叶状分解的全局拓扑提供了约束。初始动量非零时，测地流使一个底空间坐标遍历整个实直线。零动量点由零截面处理。"
+          "value": "判定共同水平集是否存在紧连通分支，有助于约束 Liouville 叶状分解的整体拓扑。此问题涵盖任意正维的全实测地系统中的正则与奇异连通分支。"
         }
       },
       "source": {
@@ -32,9 +32,9 @@
         ],
         "locator": "Section 3, Problem 1, compact-fiber question, page 19. Construction on page 18 and Proposition 3.1 on page 19.",
         "path": "README.md",
-        "prior_credit": "Bolsinov, Konyaev and Matveev posed the compact-fiber question and established the commuting integrals in Proposition 3.1. The written answer accompanying this preparation derives noncompactness by following the geodesic flow in the companion coordinates.",
-        "revision": "8cbc3bc4380107c6aa1438a631d1a9a92195fb1e",
-        "sha256": "d6d605fe0365072d9efdf104b011a13e2c3e2bff3dd85424939805ef7e95f18e"
+        "prior_credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev and Vladimir S. Matveev asked the compact-fiber question in Section 3, Problem 1 and established the commuting quadratic integrals in Proposition 3.1.",
+        "revision": "0951bbdb290dd29cfee4de27b98d6622dd7868ca",
+        "sha256": "05e07381ab4a6d5251f2875c2acb74242d94f5f7c686423dd967e15542eb85b5"
       },
       "state": "preparing",
       "target_digest": "56283640f2a94f9ce20bdf415ec6be0529eec83aeee66ed5714e7405a7c90607"
