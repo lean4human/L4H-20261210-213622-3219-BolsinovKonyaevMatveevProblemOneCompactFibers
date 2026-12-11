@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is included. Positive dimension excludes the zero-dimensional singleton. Points over repeated or nonreal eigenvalues remain in the domain.",
+      "clause": "positive-dimension-and-real-phase",
+      "conclusion": "The compactness test concerns subspaces of that entire real phase space and uses the inherited topology on the level components.",
+      "definitions": "The two finite real coordinate spaces represent the global cotangent position and covector coordinates used in Section 3.",
+      "dependencies": "Mathlib provides real scalars and the usual finite product topology. The canonical symplectic form explains the source construction of the fixed integral list.",
+      "hypotheses": "The Euclidean base and its entire real cotangent space carry their product topology, with the canonical form specifying the source geodesic model.",
+      "nonvacuity": "Every allowed dimension has the pair of zero coordinate vectors and an entire zero section, so the quantified phase is inhabited.",
+      "quantifiers": "The dimension binder is universal and the positivity condition is the manuscript condition on the integer dimension.",
+      "scope_and_credit": "The domain is the global real construction on page 18 by Bolsinov, Konyaev and Matveev, as used by their compact-fiber question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one the only entries are the negated first position for the companion and one for the metric. In higher dimensions the final cometric branch always addresses a valid base coordinate.",
+      "clause": "companion-and-cometric",
+      "conclusion": "Setting the Lean sum index to the two zero-based indices plus one gives precisely the three cases and converts the source base coordinate to its zero-based index.",
+      "definitions": "The companion first column contains the negated base entries and its superdiagonal contains ones. The cometric has zeros before the antidiagonal, ones on it, and the applicable base coordinates after it.",
+      "dependencies": "Equations (18) and (19) fix both matrices, and the target evaluates their entries by comparisons of finite indices.",
+      "hypotheses": "The matrix entries are defined at every real base vector and use only the positive dimension of the phase.",
+      "nonvacuity": "There is a matrix pair at every position, including the origin, and the first column and superdiagonal cases are disjoint.",
+      "quantifiers": "Both matrix indices independently range over all coordinates, with the source one-based labels shifted by one in Lean.",
+      "scope_and_credit": "The frozen definition implements the fixed paper construction of Bolsinov, Konyaev and Matveev for the geodesic system.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one the recurrence returns only the identity coefficient. Polynomial evaluation extends the source resolvent expression to spectral values.",
+      "clause": "adjugate-coefficients",
+      "conclusion": "The recursive initialization and matrix multiplication reproduce each adjugate coefficient of the source family, in descending order of parameter degree.",
+      "definitions": "The monic characteristic polynomial has the ordered position coordinates as its successive coefficients. Multiplying the adjugate polynomial by the shifted companion matrix and comparing coefficients gives the identity coefficient and the displayed recurrence.",
+      "dependencies": "The coefficient identity uses equation (18) and the polynomial family on page 18. Finite sums implement each matrix product in Lean.",
+      "hypotheses": "The recurrence uses the companion matrix at the chosen real base point and the in-range positions provided by the finite coefficient index.",
+      "nonvacuity": "The leading coefficient is present in every allowed dimension and supplies the geodesic kinetic Hamiltonian through the first integral.",
+      "quantifiers": "The manuscript describes all coefficients from zero through dimension minus one. Lean evaluates the recurrence at each finite integral index.",
+      "scope_and_credit": "The adjugate family is introduced by the paper authors on page 18, and its coefficient family is used in their Proposition 3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All integrals vanish at zero momentum. The polynomial formulas still apply on singular levels and at repeated or nonreal spectrum.",
+      "clause": "quadratic-integrals-and-momentum-map",
+      "conclusion": "The resulting vector consists of the quadratic integrals of equation (20) in their original order. The identity coefficient makes the first one the kinetic Hamiltonian.",
+      "definitions": "The dual action uses the coefficient matrix with indices reversed in its application to the covector. The double sum is one half of the contravariant metric pairing with the original covector.",
+      "dependencies": "Equation (20) supplies the formula. Proposition 3.1 establishes Poisson commutation and functional independence almost everywhere for this family.",
+      "hypotheses": "The phase coordinates are canonical cotangent coordinates for the fixed cometric and the geodesic Hamiltonian has zero potential.",
+      "nonvacuity": "The zero joint level is attained for every position at zero covector, and the first integral reduces to half the square of the momentum in dimension one.",
+      "quantifiers": "The momentum map takes every point of the full real phase to the complete vector of integrals, one component per finite coefficient index.",
+      "scope_and_credit": "The paper authors established the commuting integrals. The frozen target uses that family to pose the compactness claim of Problem 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty levels yield no components. Singular and regular components are included, and the dimension-one case and the zero section both fall under the same quantifiers.",
+      "clause": "noncompact-components",
+      "conclusion": "The target asserts the negation of compactness for every such component. Proving this proposition gives the negative answer to the original existence question and excludes the regular Liouville tori it mentions.",
+      "definitions": "The set comprehension is the joint level and connectedComponentIn represents the component containing the chosen point in that set.",
+      "dependencies": "The formal target uses the just-defined full momentum map and Mathlib topology. Its compactness assertion is a proof obligation.",
+      "hypotheses": "A point supplies a component once its momentum-map value equals the quantified level vector. The fixed model supplies the real ambient topology and all integrals.",
+      "nonvacuity": "At each positive dimension a point of the zero section witnesses that the membership premise can be satisfied. The claim imposes a condition on its entire connected component.",
+      "quantifiers": "For every positive dimension the target quantifies over all real integral values and all phase points. Equality of the full momentum-map value restricts the obligation to points of the given level.",
+      "scope_and_credit": "Page 19 poses this subquestion independently within Problem 1. Bolsinov, Konyaev and Matveev are credited for the question and the integral construction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7d8240ef941f4e1e13d1c7e41ca0ee6bebe8d4d28669b1783ffd40fa6c7ae33f",
+  "repository": "lean4human/L4H-20261210-213622-3219-BolsinovKonyaevMatveevProblemOneCompactFibers",
+  "reviewer_operation": "site-review-fwA_RiTgqz_kkRZIbM3JR5oJwpTbxwoT3LJoH1zG_eY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The construction on pages 18 and 19 fixes the entire real cotangent phase space and the companion-matrix geodesic integrals. The compact-fiber question appears explicitly in Problem 1 on page 19. The frozen manuscript presents the original question and the proposed negative answer. Its Lean target treats every positive dimension and every component of each attained joint level, including singular components. The neighbouring inquiries on classification, Eliasson nondegeneracy and low-dimensional diagrams have distinct requested conclusions.",
+  "source_digest": "05e07381ab4a6d5251f2875c2acb74242d94f5f7c686423dd967e15542eb85b5",
+  "target_id": "proposition"
+}
